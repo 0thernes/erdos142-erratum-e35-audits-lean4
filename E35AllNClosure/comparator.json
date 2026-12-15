@@ -1,8 +1,13 @@
 {
   "challenge_module": "PalomarChallenge",
   "solution_module": "PalomarSolution",
-  "targets": [
+  "theorem_names": [
     "PalomarChallenge.target_e35_all_n_ge_4"
   ],
-  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

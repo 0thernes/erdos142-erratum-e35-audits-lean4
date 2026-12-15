@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+
+version: "v0.4"
+
+project:
+  name: "All-Dimension (n >= 4) Machine-Checked Closure of Erratum E35 for Shear-Fourier Degree-6 Cap-Set Moments in Zero-Mathlib Lean 4.35.0"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 proof closing Erratum E35 (the finite-n gap in
+    Lasserre3CapSetUpper.lean) across ALL dimensions n >= 4 simultaneously: proves that
+    the p = 1/6 cap-set orbit moment vector muCap3OrbitSF (scaled by D = 1,399,680,000)
+    satisfies the exact Shear-Fourier Degree-6 positive semidefinite feasibility system
+    ShearFourierFeasible n D_cap3 muCap3OrbitSF for every integer n >= 4 via an exact
+    shifted-Taylor polynomial PSD decomposition in u = 3^(n - 2) - 9 >= 0 across all 8
+    blocks (S3_0..S3_3, M6_0..M6_2, and M2). Does not solve Erdos Problem #142.
+  authors:
+    - "Alexander Stephen Donahue"
+  responsible_maintainers:
+    - "Alexander Stephen Donahue"
+  license: "Apache-2.0"
+  orcid: "0009-0006-8168-9648"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.OC"
+  msc2020:
+    - "11B25"
+    - "90C22"
+    - "05D10"
+    - "03B35"
+    - "68V15"
+
+sources:
+  - title: "All-Dimension (n >= 4) Closure of Erratum E35 and Frontier Forensic Audits"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://doi.org/10.5281/zenodo.25246167"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original formalization and preprint proving all-dimension (n >= 4) Shear-Fourier
+      Degree-6 PSD feasibility via shifted-Taylor Cholesky+DD decomposition in u = 3^(n-2) - 9.
+  - title: "Erdos Problem #142 (Lasserre/SOS barriers for cap sets in F_3^n)"
+    contributors:
+      - name: "Paul Erdos"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/142"
+    type: "web post"
+    relationship: "background"
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Complete zero-Mathlib Lean 4.35.0 proof in nested project E35AllNClosure/ discharging
+    PalomarChallenge.target_e35_all_n_ge_4 (552-line zero-import Challenge) with zero sorry,
+    zero admit, zero native_decide, and zero custom axioms (strictly within
+    [propext, Classical.choice, Quot.sound], 4 audited declarations in VerifyAxioms.lean).
+    Companion Python forensic audit scripts in the parent directory lie outside the Lean
+    Comparator target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PalomarChallenge.target_e35_all_n_ge_4"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Proves exact integer-scaled Shear-Fourier Degree-6 PSD feasibility for the explicit
+    orbit moment vector muCap3OrbitSF across all n >= 4 (matching the verbatim integer
+    basis matrices S3, M6, M2 of Lasserre3CapSetUpper.lean).
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        Alexander Stephen Donahue directed the shifted-Taylor all-n PSD closure strategy,
+        statement fidelity auditing, and multi-kernel verification standards.
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Zero-Mathlib Lean 4.35.0 (autoImplicit = false), leanchecker, leanchecker-paranoid,
+        con-leche, con-ron, nanoda_bin, exact Python LDL^T oracle, and negative tamper suite.
+      prompting_notes: >-
+        Assisted with shifted-Taylor Cholesky+DD certificate construction and Lean 4.35.0
+        proof engineering under human supervision.
+  notes: >-
+    Human-directed, AI-assisted zero-Mathlib formalization verified across six independent
+    Lean kernels plus exact LDL^T Python oracle and tamper tests.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Not externally peer-reviewed. PalomarChallenge.target_e35_all_n_ge_4 and all companion
+    lemmas audit strictly within [propext, Classical.choice, Quot.sound], pass all six
+    independent Lean kernels, and pass Palomar's reusable submission preflight.
+
+acknowledgements: >-
+  Archived on Zenodo (DOI 10.5281/zenodo.25246167) and Software Heritage
+  (swh:1:snp:06e19251b052af194b982b797ed694deeebfa9dc).
