@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this Erratum E35 all-dimension Lean 4 closure or forensic audit report, please cite it using these metadata."
+title: "All-Dimension Closure of Erratum E35 for the Degree-6 Cap-Set Sum-of-Squares Sandwich and Forensic Audits of the Sub-Quarter Roth and Lasserre Frontiers"
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes"
+keywords:
+  - "Erdos Problem 142"
+  - "Lasserre hierarchy"
+  - "Erratum E35"
+  - "cap set"
+  - "Lean 4"
+  - "forensic verification"

@@ -1,0 +1,14 @@
+name = "E35AllNClosure"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "E35AllNClosure"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

@@ -1,0 +1,9 @@
+module
+
+public import E35AllNClosure
+public import PalomarSolution
+
+#print axioms E35AllNClosure.link1_muCap3_shearFourier_feasible_all_n_ge_4
+#print axioms E35AllNClosure.S3_int_shift_decomp
+#print axioms E35AllNClosure.M6_int_shift_decomp
+#print axioms PalomarChallenge.target_e35_all_n_ge_4

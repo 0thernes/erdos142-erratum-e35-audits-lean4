@@ -1,0 +1,122 @@
+{
+  "c0ldzy17_subquarter": {
+    "module_count": 221,
+    "recorded_sha256": "b995c774e93a7810a64ee0b0bcc2ee7c108e0ec034bd6485fd88eb0d8b30bc89",
+    "computed_sha256_posix_parts": "b995c774e93a7810a64ee0b0bcc2ee7c108e0ec034bd6485fd88eb0d8b30bc89",
+    "sha256_exact_match_posix_parts": true,
+    "computed_sha256_windows_default_sort": "e53d312889050da77e2ffe8cf1c8c4d11664049422349d365afc1f785e5bf8ac",
+    "verify_py_windows_path_sort_bug": true,
+    "recorded_compiler": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "recorded_mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "recorded_completed_at_utc": "2026-11-28T12:12:46+00:00",
+    "recorded_declarations": 3139,
+    "recorded_theorems": [
+      "R3.CheckedQuarter.all_subquarter",
+      "R3.CheckedQuarter.sets_subquarter"
+    ],
+    "recorded_axioms": {
+      "R3.CheckedQuarter.all_subquarter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "R3.CheckedQuarter.sets_subquarter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "local_R3_olean_built": false,
+    "local_mathlib_olean_built": false,
+    "static_forbidden_hits_in_R3": {},
+    "defines_AllSubquarterBounds": true,
+    "defines_ConstantQuarterBound": true,
+    "defines_ManuscriptBound": true,
+    "uses_finite_restart_M_ceil": true,
+    "uses_geometric_allowance_power": true
+  },
+  "lasserre_fourier": {
+    "replay_exit_0": true,
+    "replay_stdout": "span mixture 216 = 1 + 49 + 165 + 1; 16807 signed generator checks\nLagrange and phase extraction: 185 row/anchor pairs\nParseval: 312 exact one-coordinate shifts\nUnrestricted panels: 2555, repeated tails: 1259, earliest-toggle pairs: 660, loss parts: [-54467246323855787568, 981269428856346791424, 190081505251958392176, 0]\nN=6, r=3, modulus=13, p=1/16; scale=129243464436747803295744\nQ0=1295138594286446851738944/129243464436747803295744; anchored parts=[120346617178805673343152, 1029520576175224294181184, 138923970122603717907024, 6347430809813166307584]\nQmasked=1294021710598662402342912/129243464436747803295744; extra overlaps=1259, multiple APs=348\nAll 36 active leading minors positive; 6 inactive rows zero\nAll 36 active leading minors of 2 M_mask - M_unmasked positive\nNegative control p=1/2: leading minor 13 is negative\nPython checks passed. Lean replay omitted.",
+    "atlas_LasserreUniversalBarrier_sha256": "cc5d3da08b6fb2ec380e3b9ce7c5d72c39c95acd4e057f977afc8891dfb3dc5b",
+    "atlas_sha_matches_replay_pin": true,
+    "lean_modules": [
+      "Absorption.lean",
+      "Crossing.lean",
+      "Frequency.lean",
+      "Overlap.lean",
+      "SliceParseval.lean"
+    ],
+    "uniform_all_N_status": "paper-only (conditional on random trigonometric profile & degree-t Fourier extraction)"
+  },
+  "e35_and_pillar1_bridge": {
+    "pillar1_unconditional_L3_crossover_n": 34,
+    "pillar1_unconditional_L2_crossover_n": 26,
+    "muByOrbit_extracted_count": 17,
+    "muCap3OrbitSF_0_to_5": [
+      1399680000,
+      233280000,
+      39795222,
+      6831462,
+      1672530,
+      1177644
+    ],
+    "S3_sylvester_by_n": {
+      "n=4 (q=9)": {
+        "d1_pos": true,
+        "d2_pos": true,
+        "d3_pos": true,
+        "det_sign": 1
+      },
+      "n=5 (q=27)": {
+        "d1_pos": true,
+        "d2_pos": true,
+        "d3_pos": true,
+        "det_sign": 1
+      },
+      "n=6 (q=81)": {
+        "d1_pos": true,
+        "d2_pos": true,
+        "d3_pos": true,
+        "det_sign": 1
+      },
+      "n=7 (q=243)": {
+        "d1_pos": true,
+        "d2_pos": true,
+        "d3_pos": true,
+        "det_sign": 1
+      },
+      "n=8 (q=729)": {
+        "d1_pos": true,
+        "d2_pos": true,
+        "d3_pos": true,
+        "det_sign": 1
+      },
+      "n=10 (q=6561)": {
+        "d1_pos": true,
+        "d2_pos": true,
+        "d3_pos": true,
+        "det_sign": 1
+      },
+      "n=20 (q=387420489)": {
+        "d1_pos": true,
+        "d2_pos": true,
+        "d3_pos": true,
+        "det_sign": 1
+      }
+    },
+    "S3_asymptotic_leading_minors_positive": [
+      true,
+      true,
+      true
+    ],
+    "S3_asymptotic_det_sign": 1
+  },
+  "tier0_hygiene": {
+    "kiral_retracted_in_FRONTIER_md": true,
+    "FINDINGS_tsv_B27_line": "B27\tgap\tEverything\tK\u0131ral claim withdrawn 2026-12-02; Zenodo 24643030 returns HTTP 410 Gone (retracted, not an active claim).\tZenodo 24643030\ttombstoned\tclosed\tretracted",
+    "kiral_B27_stale_conflict": false,
+    "state_of_frontier_edition": "1.4.0",
+    "state_of_frontier_date": "15 December 2026"
+  }
+}
