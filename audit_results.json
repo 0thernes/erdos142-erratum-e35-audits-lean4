@@ -114,7 +114,7 @@
   },
   "tier0_hygiene": {
     "kiral_retracted_in_FRONTIER_md": true,
-    "FINDINGS_tsv_B27_line": "B27\tgap\tEverything\tK\u0131ral claim withdrawn 2026-12-02; Zenodo 24643030 returns HTTP 410 Gone (retracted, not an active claim).\tZenodo 24643030\ttombstoned\tclosed\tretracted",
+    "FINDINGS_tsv_B27_line": "B27\tgap\tEverything\tK\u0131ral claim withdrawn 2026-12-02; Zenodo 24643030 returns HTTP 410 Gone (retracted, not an active claim).\tZenodo 24643030\ttombstoned\trefuted\tretracted",
     "kiral_B27_stale_conflict": false,
     "state_of_frontier_edition": "1.4.0",
     "state_of_frontier_date": "15 December 2026"

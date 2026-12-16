@@ -4,7 +4,7 @@ module
 SPDX-License-Identifier: Apache-2.0
 Copyright (c) 2026 Alexander Stephen Donahue
 
-`E35AllNClosure/AllNClosure.lean` -- First machine-checked, zero-Mathlib, choice-free
+`E35AllNClosure/AllNClosure.lean` -- First machine-checked, zero-Mathlib
 Lean 4.35.0 ALL-DIMENSION closure of Erratum E35 (`R127` in `erdos-142-state-of-the-frontier/ERRATA.md`
 and Paper 21 `Lasserre3CapSetUpper.lean:L24-27`).
 

@@ -42,7 +42,7 @@ $$\frac{1}{6}\cdot 3^n \;\le\; L_3^{\mathrm{SF}}\!\bigl(H_3(\mathbb{F}_3^n)\bigr
 
 ## 2. Unconditional Closure of the Conditional Ellenberg–Gijswijt Gap (`Lasserre3CapSetLinearBarrier.lean:L23-32`)
 
-`erdos-142-atlas/lean/Lasserre3CapSetLinearBarrier.lean:L23-32` explicitly flags that the exponential separation between $L_3^+(H_3(\mathbb{F}_3^n)) \ge 3^n/6$ and $r_3(\mathbb{F}_3^n)$ was conditional on (a) an unformalized Ellenberg–Gijswijt theorem and (b) finite-$n$ numeric checks ($10 \le n \le 499$). Pillar~1's choice-free theorem `EllenbergGijswijt.capset_f3_exponential_bound` (`|A|^3 * 1000000^(3n) ≤ 27 * 2755105^(3n)` for all $n \in \mathbb{N}$) removes both conditions completely:
+`erdos-142-atlas/lean/Lasserre3CapSetLinearBarrier.lean:L23-32` explicitly flags that the exponential separation between $L_3^+(H_3(\mathbb{F}_3^n)) \ge 3^n/6$ and $r_3(\mathbb{F}_3^n)$ was conditional on (a) an unformalized Ellenberg–Gijswijt theorem and (b) finite-$n$ numeric checks ($10 \le n \le 499$). Pillar~1's zero-Mathlib theorem `EllenbergGijswijt.capset_f3_exponential_bound` (`[propext, Classical.choice, Quot.sound]`, `|A|^3 * 1000000^(3n) ≤ 27 * 2755105^(3n)` for all $n \in \mathbb{N}$) removes both conditions completely:
 - Against $L_3^+(H_3(\mathbb{F}_3^n)) \ge 3^n/6$: $18 \cdot 2755105^n < 3000000^n$ holds for **every $n \ge 34$**.
 - Against $L_2^{\mathrm{loc}+}(H_3(\mathbb{F}_3^n)) \ge 3^{n-1}$: $9 \cdot 2755105^n < 3000000^n$ holds for **every $n \ge 26$**.
 
@@ -75,7 +75,7 @@ Audited repository: `L:\Erdos 142\01_Canonical_Repos\external-references\c0ldzy1
 
 | ID | Class | Target File / Scope | Exact Verified Finding | Recommended Action |
 |---|---|---|---|---|
-| `A4-01` | `gap` *(CLOSED HERE)* | `Lasserre3CapSetUpper.lean` / `ERRATA.md:L17` (E35 / R127) | `muCap3` vs `ShearFourierFeasible` linked only at $n = 4$ | **Closed for ALL $n \ge 4$** via `E35AllNClosure.link1_muCap3_shearFourier_feasible_all_n_ge_4` (6-kernel verified). |
+| `A4-01` | `gap` *(CLOSED HERE)* | `Lasserre3CapSetUpper.lean` / `ERRATA.md:L17` (E35 / R127) | `muCap3` vs `ShearFourierFeasible` linked only at $n = 4$ | **Closed for ALL $n \ge 4$** via `E35AllNClosure.link1_muCap3_shearFourier_feasible_all_n_ge_4` (verified by Lean 4.35.0 plus external checkers `con-leche`, `con-ron`, `nanoda_bin`). |
 | `A4-02` | `gap` *(CLOSED HERE)* | `Lasserre3CapSetLinearBarrier.lean:L23-32` | Exponential cap-set gap conditional on unformalized EG + finite-$n$ numerics | **Closed unconditionally** by Pillar~1 (`capset_f3_exponential_bound`) for all $n \ge 34$ ($L_3^+$) and $n \ge 26$ ($L_2^{\mathrm{loc}+}$). |
 | `A4-03` | `bug` | `c0ldzy17-roth-subquarter/verify.py:L47` | `sorted(inputs)` depends on OS `Path` comparator (`WindowsPath` produces `e53d3128...` vs POSIX `b995c774...`) | Sort by `p.relative_to(ROOT).parts` in upstream verifier. |
 | `A4-04` | `gap` | `c0ldzy17-roth-subquarter/R3/Quarter{Cap,Allowance,Interval}.lean` | Proves $s < 1/4$ only; $M = 20/\varepsilon$ geometric allowance blocks $s = 1/4$ and `ManuscriptBound` | Eliminate $M$-dependent super-exponential factor `C(c, M)` and per-restart $L^\theta$ slope. |
