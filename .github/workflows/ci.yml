@@ -17,6 +17,8 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
+      - name: Verify every tracked source and publication file
+        run: python3 -B -O scripts/check_manifest.py
       - name: Check the eight integer tables and historical distribution
         run: |
           python3 -B -O scripts/check_blocks.py

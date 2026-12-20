@@ -71,3 +71,9 @@ Run the following from the repository root with Tectonic and Python 3.12 on PATH
 python -B scripts/check_blocks.py
 tectonic --outdir paper/build paper/main.tex
 ```
+
+## Verify the complete source tree
+
+From the root of a clean Git checkout run `python -B scripts/check_manifest.py`. The [full manifest](MANIFEST.sha256) covers every tracked file except itself. The check compares both the path list and every file digest. Untracked build products are outside its scope. In an extracted archive without Git, `sha256sum --strict --check MANIFEST.sha256` verifies the listed bytes.
+
+[CHECKSUMS.sha256](CHECKSUMS.sha256) retains the two distribution digests. The complete list additionally covers the Lean sources, proof checks, citation metadata and current paper sources. Text files use LF line endings. To update the list, review the changes, stage new and removed paths, run `python -B scripts/check_manifest.py --write`, inspect the resulting diff and stage the manifest.
