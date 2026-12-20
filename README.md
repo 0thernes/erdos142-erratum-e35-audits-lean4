@@ -14,7 +14,7 @@
 ## Headline Deliverables
 
 1. **All-Dimension Machine-Checked Closure of Erratum E35 (`E35AllNClosure`):**
-   Proves `PalomarChallenge.target_e35_all_n_ge_4` and `E35AllNClosure.link1_muCap3_shearFourier_feasible_all_n_ge_4` for **every** $n \ge 4$ via exact shifted-Taylor integer Cholesky+DD decomposition at $q = 3^{n-2} = 9 + u$ ($u \ge 0$), certifying all 7 shifted blocks (`S3_0..S3_3`, `M6_0..M6_2`) + `M2` strictly positive definite at `K = 1`. Upgrades Paper 21 from two unlinked Degree-6 relaxations into a genuine all-$n \ge 4$ two-sided sandwich of $L_3^{\mathrm{SF}}(H_3(\mathbb{F}_3^n))$: $\frac{1}{6}3^n \le L_3^{\mathrm{SF}}(H_3(\mathbb{F}_3^n)) \le (\frac{47}{200} + \frac{99}{200\cdot 3^{n-2}}) 3^n$.
+   For every $n\ge4$, Lean proves that the explicit orbit witness satisfies the integer predicate `ShearFourierFeasible` and the normalization $6y_1=D$. The proof uses the shift $u=3^{n-2}-9\ge0$ to prove **positive semidefiniteness** for three quadratic forms on integer vectors. See the [statement and scope](STATEMENT_FIDELITY.md). Strict positive definiteness and the separate upper estimate are outside the theorem.
 2. **Unconditional Closure of Conditional Cap-Set Gap (`Lasserre3CapSetLinearBarrier.lean:L23-32`):** Pairing Pillar 1's zero-Mathlib `capset_f3_exponential_bound` (`[propext, Classical.choice, Quot.sound]`) establishes unconditional exponential separation for all $n \ge 34$ ($L_3^+ \ge 3^n/6$) and all $n \ge 26$ ($L_2^{\mathrm{loc}+} \ge 3^{n-1}$).
 3. **Forensic Audit of `c0ldzy17-roth-subquarter` (`FORENSIC_AUDIT_REPORT.md`):** Exact cryptographic verification of `proof_inputs_sha256` (`b995c774...`, 221 Lean modules, 0 forbidden tokens), discovery of a cross-platform `WindowsPath` sort bug in `verify.py:L47`, and 3-part structural localization of the $s = 1/4$ wall (`QuarterCap`, `QuarterAllowance`, `PaidEpochRich`/`QuarterInterval`).
 4. **Lasserre Fourier Bridge & Tier-0 Hygiene Ledger (`audit_results.json`):** Replayed `lab/lasserre_fourier/replay.py` (exact transcript & SHA-256 match) and logged Kıral HTTP 410 ledger conflict (`FINDINGS.tsv:L50` vs `FRONTIER.md:L1`).
@@ -39,18 +39,22 @@
   - `con-leche --verified`: PASS (`58,216` declarations)
   - `con-ron --verified`: PASS (`58,216` declarations)
   - `nanoda_bin`: PASS (`59,649` declarations, `0` typechecker errors)
-- *Negative tamper controls:* `E35AllNClosure/scripts/tamper_test.py` PASS (3/3 false theorems rejected by kernel).
+- *Negative tamper controls:* `E35AllNClosure/scripts/tamper_test.py` PASS (three false propositions rejected by the decision tactic).
 
 **Palomar sandboxed verification (separate Linux `bwrap` run via `PalomarRegistry/PalomarSubmission`):**
 - Replays `lake comparator` on `project_path: E35AllNClosure` against zero-import `PalomarChallenge.lean` and records independent acceptance by Lean's kernel, `con-ron --verified`, and `nanoda_bin`.
 
-## Independent Verification Commands
+## Independent verification
 
-```powershell
-python -B scripts\audit_frontier.py
+Run these commands from the repository root with Python 3.12 and elan on PATH. The comparator challenge contains a deliberate placeholder. The audited proof imports the solution.
+
+```sh
 cd E35AllNClosure
 lake build E35AllNClosure PalomarSolution VerifyAxioms
-lake env lean VerifyAxioms.lean
-python -B scripts\tamper_test.py
-python -B scripts\verify_six_kernels.py
+python -B scripts/check_axioms.py
+python -B scripts/tamper_test.py
 ```
+
+The first script requires all four named declarations with exactly the documented axiom dependencies. The second proves three negations and checks the corresponding failure diagnostics. Missing imports or a failed invocation invalidate the run.
+
+The historical checker totals and forensic observations above concern the original research environment. The optional `verify_six_kernels.py` requires separate checker installations. The historical `scripts/audit_frontier.py` uses additional sibling projects and rewrites the recorded JSON, so run it only on a scratch copy with the original inputs. The two distribution checksums cover the PDF and source archive. They do not authenticate later changes on the main branch.
