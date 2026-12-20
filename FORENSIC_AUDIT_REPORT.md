@@ -9,6 +9,8 @@
 
 ---
 
+**Scope correction, 20 December 2026.** See the [revised manuscript](paper/build/main.pdf). External audit observations below describe the original source snapshots.
+
 ## 1. Machine-Checked All-Dimension Closure of Erratum E35 (`R127` / Paper 21)
 
 ### Background (Prior Open Erratum)
@@ -18,7 +20,7 @@ Both `erdos-142-state-of-the-frontier/ERRATA.md:L17` (`R127`) and `erdos-142-atl
 ### Resolution (Zero-Mathlib Lean 4.35.0, All $n \ge 4$)
 Writing $q := 3^{n-2} = 9 + u$ with $u = 3^{n-2} - 9 \ge 0$ for every $n \ge 4$, we expand the exact polynomial realified moment blocks `S3_int (9 + u) muCap3OrbitSF` (degree 3 in $u$, $3 \times 3$) and `M6_int (9 + u) muCap3OrbitSF` (degree 2 in $u$, $12 \times 12$) around $q = 9$:
 $$S_3(9+u) = S_{3,0} + u S_{3,1} + u^2 S_{3,2} + u^3 S_{3,3}, \qquad M_6(9+u) = M_{6,0} + u M_{6,1} + u^2 M_{6,2}.$$
-Exact rational $LDL^T$ factorization reveals that **all seven shifted Taylor coefficient matrices and the $n$-independent $4 \times 4$ block $M_2$ are simultaneously strictly positive definite**, each certified at scaling $K = 1$ with huge diagonal-dominance margins:
+The Lean criterion uses nonnegative residual row margins. The table reports the stored certificate data. The [independent script](scripts/check_blocks.py) checks these margins without evaluating a floating-point factorization.
 
 | Block | Dim | GCD Factor | Scaling Vector `sc` | Min DD Margin (`K = 1`) |
 |---|---:|---:|---|---:|
@@ -33,24 +35,21 @@ Exact rational $LDL^T$ factorization reveals that **all seven shifted Taylor coe
 
 In [`E35AllNClosure/E35AllNClosure/AllNClosure.lean`](E35AllNClosure/E35AllNClosure/AllNClosure.lean), we machine-check `link1_muCap3_shearFourier_feasible_all_n_ge_4`:
 $$\forall n \ge 4,\quad \mathrm{ShearFourierFeasible}\; n\; D_{\mathrm{cap3}}\; \mathrm{muCap3OrbitSF} \;\land\; 6 \cdot \mathrm{muCap3OrbitSF}(1) = D_{\mathrm{cap3}}.$$
-This upgrades Paper~21's bounds into a genuine all-$n \ge 4$ two-sided sandwich of the single Degree-6 relaxation $L_3^{\mathrm{SF}}(H_3(\mathbb{F}_3^n))$:
-$$\frac{1}{6}\cdot 3^n \;\le\; L_3^{\mathrm{SF}}\!\bigl(H_3(\mathbb{F}_3^n)\bigr) \;\le\; \left(\frac{47}{200} + \frac{99}{200\cdot 3^{n-2}}\right) 3^n \;\le\; \frac{29}{100}\cdot 3^n \qquad (\forall\, n \ge 4).$$
-
-*Honest Boundary:* This proves that the specific lower witness `muCap3OrbitSF` satisfies `ShearFourierFeasible` for all $n \ge 4$; proving a universal implication `FeasibleL3PlusF3 → ShearFourierFeasible` for arbitrary (non-symmetric) moment vectors remains a separate formalization task.
+This establishes integer semidefinite feasibility of one point. Strict positivity and the upper estimate are outside the theorem.
 
 ---
 
-## 2. Unconditional Closure of the Conditional Ellenberg–Gijswijt Gap (`Lasserre3CapSetLinearBarrier.lean:L23-32`)
+## 2. Separate cap-set comparison
 
-`erdos-142-atlas/lean/Lasserre3CapSetLinearBarrier.lean:L23-32` explicitly flags that the exponential separation between $L_3^+(H_3(\mathbb{F}_3^n)) \ge 3^n/6$ and $r_3(\mathbb{F}_3^n)$ was conditional on (a) an unformalized Ellenberg–Gijswijt theorem and (b) finite-$n$ numeric checks ($10 \le n \le 499$). Pillar~1's zero-Mathlib theorem `EllenbergGijswijt.capset_f3_exponential_bound` (`[propext, Classical.choice, Quot.sound]`, `|A|^3 * 1000000^(3n) ≤ 27 * 2755105^(3n)` for all $n \in \mathbb{N}$) removes both conditions completely:
+Assume the external bound $|A|\le 3(2.755105)^n$ for cap sets. The following comparisons are checks of that expression against the stated benchmark values.
 - Against $L_3^+(H_3(\mathbb{F}_3^n)) \ge 3^n/6$: $18 \cdot 2755105^n < 3000000^n$ holds for **every $n \ge 34$**.
 - Against $L_2^{\mathrm{loc}+}(H_3(\mathbb{F}_3^n)) \ge 3^{n-1}$: $9 \cdot 2755105^n < 3000000^n$ holds for **every $n \ge 26$**.
 
 ---
 
-## 3. Forensic Audit of `c0ldzy17-roth-subquarter` & Exact 3-Part Structural Proof of the $s = 1/4$ Wall
+## 3. Historical audit of `c0ldzy17-roth-subquarter` & Exact 3-Part Structural Proof of the $s = 1/4$ Wall
 
-Audited repository: `L:\Erdos 142\01_Canonical_Repos\external-references\c0ldzy17-roth-subquarter` (commit `cc026e0`).
+The original audit used the external c0ldzy17-roth-subquarter repository at revision cc026e0.
 
 1. **Cryptographic Source Integrity (`VERIFIED`):** Recomputing `proof_inputs_sha256` across all `221` `.lean` modules under `R3/` + `R3.lean` + 5 verifier/manifest files using POSIX `Path.parts` ordering reproduces `VERIFICATION.json`'s recorded digest **`b995c774e93a7810a64ee0b0bcc2ee7c108e0ec034bd6485fd88eb0d8b30bc89` bit-for-bit (`EXACT MATCH`)**. Static scan finds **`0` forbidden tokens** (`sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `partial`, `@[extern`, `implemented_by`) across all `221` source files.
 2. **Local Replay Status (Honest Reporting):** `.lake/build/lib/lean/R3.olean` and `Mathlib.olean` are `False` (not compiled locally on this Windows host; the recorded receipt ran on macOS arm64 Lean `4.34.1`, `3,139` declarations, Mathlib `d13f23b7`).
@@ -80,5 +79,6 @@ Audited repository: `L:\Erdos 142\01_Canonical_Repos\external-references\c0ldzy1
 | `A4-03` | `bug` | `c0ldzy17-roth-subquarter/verify.py:L47` | `sorted(inputs)` depends on OS `Path` comparator (`WindowsPath` produces `e53d3128...` vs POSIX `b995c774...`) | Sort by `p.relative_to(ROOT).parts` in upstream verifier. |
 | `A4-04` | `gap` | `c0ldzy17-roth-subquarter/R3/Quarter{Cap,Allowance,Interval}.lean` | Proves $s < 1/4$ only; $M = 20/\varepsilon$ geometric allowance blocks $s = 1/4$ and `ManuscriptBound` | Eliminate $M$-dependent super-exponential factor `C(c, M)` and per-restart $L^\theta$ slope. |
 | `A4-05` | `gap` | `erdos-142-atlas/lab/lasserre_fourier/` | Conditional 5-module Lean proof; uniform all-$N$ bridge remains paper-only | Formalize trigonometric profile & degree-$t$ Fourier extraction uniformly in $N$. |
-| `A4-06` | `conflict` | `erdos-142-atlas/FINDINGS.tsv:L50` vs `FRONTIER.md:L1` | `FRONTIER.md:L1` records Kıral (`10.5281/zenodo.24643030`) HTTP 410 retraction, while `FINDINGS.tsv:L50` (`B27`) still says `open \| unverified` | Mark `B27` retracted / HTTP 410 in next non-conflicting Atlas hygiene pass. |
 | `A4-07` | `issue` | `erdos-142-state-of-the-frontier/README.md:L9` | Edition `1.3.0` dated `12 December 2026` predates E35 all-$n$ closure, Pillar 1 EG, Pillar 2 primorial-collapse + $\beta_{10}(7)=29/35$, and Pillar 3 spec/oscillation theorems | Roll forward in next Edition 1.4.0 release after sibling sessions merge. |
+
+**Ledger correction.** The B27 row in [the retained data](audit_results.json) already says refuted and retracted. The earlier claim that the row remained open has been withdrawn.

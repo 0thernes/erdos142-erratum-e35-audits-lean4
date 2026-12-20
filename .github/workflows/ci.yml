@@ -6,11 +6,21 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - name: Check the eight integer tables and historical distribution
+        run: |
+          python3 -B -O scripts/check_blocks.py
+          sha256sum --strict --check CHECKSUMS.sha256
       - name: Install elan and Lean 4.35.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
@@ -21,3 +31,4 @@ jobs:
           lake build E35AllNClosure PalomarSolution VerifyAxioms
           python3 -B scripts/check_axioms.py
           python3 -B scripts/tamper_test.py
+          lake env leanchecker --fresh E35AllNClosure

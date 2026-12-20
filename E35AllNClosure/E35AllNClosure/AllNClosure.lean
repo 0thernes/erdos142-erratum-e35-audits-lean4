@@ -4,16 +4,16 @@ module
 SPDX-License-Identifier: Apache-2.0
 Copyright (c) 2026 Alexander Stephen Donahue
 
-`E35AllNClosure/AllNClosure.lean` -- First machine-checked, zero-Mathlib
+`E35AllNClosure/AllNClosure.lean` -- Machine-checked, zero-Mathlib
 Lean 4.35.0 ALL-DIMENSION closure of Erratum E35 (`R127` in `erdos-142-state-of-the-frontier/ERRATA.md`
 and Paper 21 `Lasserre3CapSetUpper.lean:L24-27`).
 
 Proves unconditionally for EVERY dimension `n >= 4` that Link 1's `p = 1/6` cap-set moment
 vector `muCap3OrbitSF` (`D_cap3 = 1,399,680,000`) satisfies `ShearFourierFeasible n D_cap3 muCap3OrbitSF`
 via exact shifted-Taylor polynomial PSD decomposition in `u = 3^(n - 2) - 9 >= 0`:
-  - `S3_int (9 + u) muCap3OrbitSF = S3_0 + u * S3_1 + u^2 * S3_2 + u^3 * S3_3` (all 4 blocks PD)
-  - `M6_int (9 + u) muCap3OrbitSF = M6_0 + u * M6_1 + u^2 * M6_2` (all 3 blocks PD)
-  - `M2_int muCap3OrbitSF` (independent of `n`, PD)
+  - `S3_int (9 + u) muCap3OrbitSF = S3_0 + u * S3_1 + u^2 * S3_2 + u^3 * S3_3` (all 4 blocks PSD on integer vectors)
+  - `M6_int (9 + u) muCap3OrbitSF = M6_0 + u * M6_1 + u^2 * M6_2` (all 3 blocks PSD on integer vectors)
+  - `M2_int muCap3OrbitSF` (independent of `n`, PSD on integer vectors)
 -/
 
 set_option autoImplicit false

@@ -1,158 +1,207 @@
-\documentclass[11pt,reqno]{amsart}
-
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{graphicx}
+\documentclass[10pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
 \usepackage{xcolor}
-\usepackage{microtype}
-\usepackage{placeins}
-\usepackage[obeyspaces,spaces]{url}
-\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
-\emergencystretch=2em
-
-\theoremstyle{plain}
-\newtheorem{theorem}{Theorem}[section]
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={An integer feasibility certificate for the degree-six cap-set relaxation},
+pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\F}{\mathbb{F}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\Z}{\mathbb{Z}}
-\DeclareRobustCommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
-
-\title[All-Dimension Erratum E35 Closure \& Frontier Forensic Audits]{All-Dimension Closure of Erratum E35 for the Degree-6 Cap-Set Sum-of-Squares Sandwich and Forensic Audits of the Sub-Quarter Roth and Lasserre Frontiers}
-
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\code}[1]{{\small\ttfamily\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\psd}{\succeq_{\Z}}
+\newcommand{\repo}{https://github.com/0thernes/erdos142-erratum-e35-audits-lean4}
+\title[An integer feasibility certificate for E35]{An integer feasibility certificate for the degree-six cap-set relaxation}
 \author{Alexander Stephen Donahue}
-\address{Independent Researcher, Spokane, WA, USA}
-\email{0\_0@0thernes.art}
-\urladdr{https://orcid.org/0009-0006-8168-9648}
-
-\date{December 15, 2026}
-
-\subjclass[2020]{Primary 90C22, 11B30; Secondary 03B35, 68V20, 11B25}
-\keywords{Erd\H{o}s Problem \#142, Lasserre hierarchy, Sum-of-Squares, Erratum E35, cap sets, sub-quarter Roth bound, forensic verification, Lean~4}
-
+\thanks{Independent Researcher, Spokane, Washington, USA.
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}.}
+\date{December 15, 2026. Corrected edition of December 20, 2026}
+\subjclass[2020]{Primary 90C22, 11B30. Secondary 68V15}
+\keywords{cap sets, semidefinite programming, diagonal dominance, integer certificates, Lean}
 \begin{document}
-
 \begin{abstract}
-We present two machine-checked closures of previously open gaps in the Erd\H{o}s Problem~\#142 Sum-of-Squares frontier together with reproducible forensic audits of external and internal formalization benchmarks. First, we close \textbf{Erratum~E35} (\code{R127} in the Erd\H{o}s~\#142 State of the Frontier errata and Paper~21, \code{Lasserre3CapSetUpper.lean:L24--27}) across \emph{all} dimensions $n \ge 4$: expanding the exact polynomial realified Shear-Fourier moment blocks $S_3(q)$ ($3\times 3$, degree~$3$) and $M_6(q)$ ($12\times 12$, degree~$2$) at $q = 3^{n-2} = 9 + u$ ($u \ge 0$), we discover that all seven shifted Taylor coefficient matrices $(S_{3,0}, S_{3,1}, S_{3,2}, S_{3,3}, M_{6,0}, M_{6,1}, M_{6,2})$ and the dimension-independent block $M_2$ are simultaneously strictly positive definite. Certifying all eight blocks via exact integer Cholesky plus diagonal dominance at $K = 1$ in zero-Mathlib Lean~4.35.0 proves unconditionally that Link~1's $p = 1/6$ moment vector \code{muCap3OrbitSF} satisfies \code{ShearFourierFeasible n D\_cap3} for \emph{every} $n \ge 4$ (\code{E35AllNClosure.link1\_muCap3\_shearFourier\_feasible\_all\_n\_ge\_4}), establishing $[1/6,\, 47/200 + 99/(200\cdot 3^{n-2})]$ as a genuine all-$n \ge 4$ two-sided sandwich of the single Degree-6 relaxation $L_3^{\mathrm{SF}}(H_3(\F_3^n))$. Second, pairing our companion choice-free Lean~4 Ellenberg--Gijswijt formalization (\code{capset\_f3\_exponential\_bound}) removes the unformalized cap-set hypotheses in \code{Lasserre3CapSetLinearBarrier.lean:L23--32}, making the exponential separation against $L_3^+ \ge 3^n/6$ unconditional for all $n \ge 34$ (and $L_2^{\mathrm{loc}+} \ge 3^{n-1}$ for all $n \ge 26$). Third, we report reproducible forensic audits of (a) \code{c0ldzy17-roth-subquarter} (bit-exact cryptographic source integrity across 221 Lean modules, discovery of a cross-platform \code{WindowsPath} sorting bug in \code{verify.py:L47}, and exact 3-part structural localization of the $s = 1/4$ quarter-power wall), (b) the \code{lab/lasserre\_fourier} replay and paper-only all-$N$ gap, and (c) Tier-0 repository hygiene conflicts (K{\i}ral HTTP~410 retraction mismatch in \code{FINDINGS.tsv:L50}). Erd\H{o}s Problem~\#142 itself remains open.
+A fixed vector of seventeen orbit weights satisfies the degree-six
+shear--Fourier feasibility conditions for every dimension $n\ge4$.
+The proof writes $3^{n-2}=9+u$ and expands the two variable matrix
+blocks in powers of $u$. Eight integer certificates suffice to establish
+nonnegativity of all three quadratic forms on integer vectors.
+The normalization is exactly $1/6$. We give the reduction used in
+Lean~4 and specify the limits of the formal result.
 \end{abstract}
-
 \maketitle
 
 \section{Introduction}
+A cap set in $\F_3^n$ contains no three distinct elements in arithmetic
+progression. The size of a cap set and the value of a relaxation of
+that problem are distinct quantities. In particular, feasibility of
+moment data does not construct a cap set of the same density.
 
-High-assurance mathematical research requires not only new theorems, but also relentless auditing of scope boundaries, errata, and cross-platform verification pipelines. In the Erd\H{o}s Problem~\#142 \cite{Erdos1981} research ecosystem, four specific open gaps and audit obligations stood out as of mid-December 2026:
-\begin{enumerate}
-  \item \textbf{Erratum~E35 (\code{R127}):} Paper~21 (\code{Lasserre3\-CapSet\-Linear\-Barrier.lean} and \code{Lasserre3\-CapSet\-Upper.lean}) proved a $3^n/6$ lower bound for \code{FeasibleL3PlusF3} and a $(47/200 + 99/(200\cdot 3^{n-2}))\,3^n$ upper bound for \code{ShearFourierFeasible} ($n \ge 4$), but linked the two predicates only at $n = 4$, leaving $n \ge 5$ unformalized.
-  \item \textbf{Conditional Cap-Set Separation:} \code{Lasserre3\-CapSet\-Linear\-Barrier.lean} (lines~23--32) noted that the exponential gap between $L_3^+(H_3(\F_3^n)) \ge 3^n/6$ and $r_3(\F_3^n)$ depended on an unformalized Ellenberg--Gijswijt theorem~\cite{EG2017} and finite-$n$ checks.
-  \item \textbf{External Sub-Quarter Roth Formalization (\code{c0ldzy17-roth-subquarter}):} A 221-module Lean~4.34.1 Mathlib formalization claiming all exponents $s < 1/4$ for Roth's theorem (extending Kelley--Meka~\cite{KelleyMeka2023} and Raghavan~\cite{Raghavan2026}) required independent cryptographic verification, static hygiene auditing, and structural localization of why its argument stops short of $s = 1/4$.
-  \item \textbf{Lasserre Fourier Bridge and Tier-0 Ledger Hygiene:} Auditing \code{lab/lasserre\_fourier} replay parity and locating stale ledger entries (such as the retracted K{\i}ral Zenodo draft) across the Atlas registers.
-\end{enumerate}
+The repository erratum E35 concerns a change of coordinates between
+two descriptions of a degree-six relaxation. A check at $n=4$ left
+open whether the particular lower witness still worked in the
+shear--Fourier coordinates for every larger $n$. We prove that it
+does. We make no assertion that every feasible vector in the original
+coordinates has this property.
 
-\section{All-Dimension Machine-Checked Closure of Erratum~E35}
+\section{Preliminaries and statement}
+For an integer matrix $A$ of order $d$, write $A\psd0$ if
+\[
+ Q_A(v)=\sum_{0\le i,j<d} A_{ij}v_i v_j\ge0
+ \qquad\text{for every }v\in\Z^d .
+\]
+The Lean predicate quantifies over functions from the natural numbers
+to the integers. Only the first $d$ entries occur in the sum.
 
-Let $D_{\mathrm{cap3}} = 1{,}399{,}680{,}000$ and let $\mathrm{muCap3OrbitSF} : \N \to \Z$ denote Link~1's 17-entry orbit moment vector (with orbit pairs $6 \leftrightarrow 7$ and $14 \leftrightarrow 15$ aligned to the Shear-Fourier indexing of \code{Lasserre3CapSetUpper.lean}), satisfying $\mathrm{muCap3OrbitSF}(0) = D_{\mathrm{cap3}}$ and $6 \cdot \mathrm{muCap3OrbitSF}(1) = D_{\mathrm{cap3}}$. For any dimension $n \ge 4$, let $q := 3^{n-2} \ge 9$. Recall that $\mathrm{ShearFourierFeasible}(n, D_{\mathrm{cap3}}, y)$ requires $y_0 = D_{\mathrm{cap3}}$, $y_t \ge 0$ for $0 \le t < 17$, and positive semidefiniteness of three exact integer moment blocks:
+Put $D=1\,399\,680\,000$. With indices starting at zero, the entries of
+$y$ (\code{muCap3OrbitSF}) in order are
+\[
+\begin{aligned}
+(&1399680000,\ 233280000,\ 39795222,\ 6831462,\ 1672530,\\
+ &1177644,\ 287106,\ 178728,\ 203810,\ 55200,\ 99084,\\
+ &99084,\ 49816,\ 31064,\ 37350,\ 37350,\ 35500).
+\end{aligned}
+\]
+This order exchanges positions $6,7$ and $14,15$ in the original
+orbit list. The last exchange happens to involve equal entries.
+For $q=3^{n-2}$ the three matrices are
 \begin{align*}
-  S_3(q, y) &\in \Z^{3\times 3} \text{ (degree } 3 \text{ in } q\text{)}, \qquad
-  M_6(q, y) \in \Z^{12\times 12} \text{ (degree } 2 \text{ in } q\text{)}, \\
-  M_2(y) &\in \Z^{4\times 4} \text{ (constant in } q\text{)}.
+ S(q)&=\sum_{t=0}^{16} y_t\,S_{3,t}(q),&
+ M(q)&=\sum_{t=0}^{16} y_t\,M_{6,t}(q),&
+ B&=\sum_{t=0}^{16} y_t\,M_{2,t}.
 \end{align*}
+The coefficient arrays of orders $3,12,4$, respectively, are
+\code{S3\_basis}, \code{M6\_basis} and \code{M2\_basis} in the
+\href{\repo/blob/2e3bb3f2bbff9506ec63370615e1e10d6937ba89/E35AllNClosure/E35AllNClosure/AllNClosure.lean}{pinned Lean source}.
+These tables fix the basis convention throughout.
 
-\begin{theorem}[All-Dimension Erratum~E35 Closure, \code{link1\_muCap3\_shearFourier\_feasible\_all\_n\_ge\_4}]\label{thm:e35}
-For \emph{every} dimension $n \ge 4$,
+\begin{theorem}[E35]\label{thm:e35}
+For every integer $n\ge4$, the vector $y$ satisfies
 \[
-  \mathrm{ShearFourierFeasible}\bigl(n,\, D_{\mathrm{cap3}},\, \mathrm{muCap3OrbitSF}\bigr)
-  \;\land\;
-  6 \cdot \mathrm{muCap3OrbitSF}(1) = D_{\mathrm{cap3}}.
+ D>0,\quad y_0=D,\quad y_t\ge0\ (0\le t<17),\quad
+ S(q)\psd0,\quad M(q)\psd0,\quad B\psd0 .
 \]
-Combined with \code{Lasserre3CapSetUpper.lasserre3\_capset\_upper\_all\_n\_ge\_4}, the single Degree-6 Shear-Fourier relaxation $L_3^{\mathrm{SF}}(H_3(\F_3^n))$ obeys the genuine two-sided all-dimension sandwich
-\[
-  \frac{1}{6}\cdot 3^n \;\le\; L_3^{\mathrm{SF}}\!\bigl(H_3(\F_3^n)\bigr)
-  \;\le\; \left(\frac{47}{200} + \frac{99}{200\cdot 3^{n-2}}\right) 3^n
-  \;\le\; \frac{29}{100}\cdot 3^n
-  \qquad (\forall\, n \ge 4).
-\]
+In addition, $6y_1=D$.
 \end{theorem}
 
-\begin{proof}
-Set $u := 3^{n-2} - 9 \ge 0$ (valid for all $n \ge 4$ by \code{pow3\_ge\_9\_of\_ge\_2}). Shifting every polynomial entry of $S_3(q)$ and $M_6(q)$ around $q = 9 + u$ yields the exact matrix polynomial identities (\code{S3\_int\_shift\_decomp}, \code{M6\_int\_shift\_decomp}):
+\section{An integer proof of feasibility}
+\begin{lemma}\label{lem:scale}
+Suppose $A=gC$ for a positive integer $g$, and $T$ is diagonal
+with positive integer entries $s_i$. Suppose further that
 \[
-  S_3(9 + u) = S_{3,0} + u S_{3,1} + u^2 S_{3,2} + u^3 S_{3,3},
-  \qquad
-  M_6(9 + u) = M_{6,0} + u M_{6,1} + u^2 M_{6,2}.
+ K T C T=U^{\mathsf T}U+\Delta,\qquad
+ \Delta_{ii}\ge\sum_{j\ne i}|\Delta_{ij}|,
 \]
-Because $u \ge 0$ implies $u, u^2, u^3 \ge 0$, it suffices to prove that each of the eight constant integer matrices $S_{3,0}, S_{3,1}, S_{3,2}, S_{3,3}, M_{6,0}, M_{6,1}, M_{6,2}, M_2$ is positive semidefinite. Remarkably, exact rational $LDL^T$ factorization reveals that all eight matrices are \emph{strictly positive definite}. Factoring out each matrix's integer GCD $g$ and applying positive diagonal congruence scaling $\mathrm{sc}_i \mathrm{sc}_j M_{s,ij} = (U^T U)_{ij} + \Delta_{ij}$ with symmetric strictly diagonally dominant residual $\Delta$ at $K = 1$ (Table~\ref{tab:e35certs}), pure kernel \code{decide} verifies \code{verifyScaledCholeskyDD} on all eight blocks (\code{chk\_S3\_0} through \code{chk\_M2}), discharging PSD for every $v : \N \to \Z$ via \code{quadFn\_nonneg\_of\_scaled\_cert}.
+where $K$ is a positive integer, $U$ and $\Delta$ are integer
+matrices, and $\Delta$ is symmetric. Then $A\psd0$.
+\end{lemma}
+\begin{proof}
+Let $P=\prod_{i=0}^{d-1}s_i$. Given $v\in\Z^d$, put
+$w_i=(P/s_i)v_i$. The divisions are exact and $Tw=Pv$.
+For every pair $i<j$ we have
+\[
+ 2\Delta_{ij}w_iw_j\ge-|\Delta_{ij}|(w_i^2+w_j^2).
+\]
+Summing gives $Q_\Delta(w)\ge0$. Consequently
+\[
+ KP^2 Q_A(v)=g\left(\sum_i (Uw)_i^2+Q_\Delta(w)\right)\ge0 .
+\]
+Since $KP^2>0$, the claim follows.
 \end{proof}
 
-\begin{table}[htbp]
+\begin{proof}[Proof of Theorem~\ref{thm:e35}]
+The vector gives the normalization and all entrywise inequalities
+directly. Put $u=q-9$. The assumption $n\ge4$ gives $u\ge0$.
+For an entry $p(q)=a+bq+cq^2+eq^3$, direct expansion gives
+\begin{align*}
+p(9+u)&=(a+9b+81c+729e)+(b+18c+243e)u\\
+      &\quad +(c+27e)u^2+eu^3 .
+\end{align*}
+The two shift identities in Lean verify entry by entry that
+\[
+ S(9+u)=\sum_{k=0}^3 u^k S_k,\qquad
+ M(9+u)=\sum_{k=0}^2 u^k M_k .
+\]
+In particular, the cubic coefficient in the second expansion vanishes.
+Table~\ref{tab:checks} identifies the eight applications of
+Lemma~\ref{lem:scale}. Each uses $K=1$. For example, for $S_0$
+the scaling diagonal is $(1,6,64)$ and the first row of $\Delta$
+is $(6855258191,-1339956,-362417)$. The diagonal entry exceeds
+$1339956+362417$. The finite tests verify the required weak
+inequality in every row, together with symmetry and the full matrix
+identities. Hence $S_k\psd0$, $M_k\psd0$ and $B\psd0$.
+For each $v$, the two variable forms are sums of nonnegative
+integers with nonnegative coefficients $u^k$. This also covers
+$u=0$, where only the constant terms remain.
+\end{proof}
+
+\begin{table}[ht]
 \centering
-\caption{All eight strictly positive-definite shifted-Taylor integer Cholesky+DD certificates ($K = 1$) closing Erratum~E35 for all $n \ge 4$ in \code{E35AllNClosure}.}
-\label{tab:e35certs}
-\small
-\begin{tabular}{@{}lcrrr@{}}
+\caption{Certificate parameters in order of increasing power of $u$.
+The factor $g$ is the positive divisor used in $A=gC$.}
+\label{tab:checks}
+\begin{tabular}{@{}lcll@{}}
 \toprule
-Matrix Block & Size & Integer GCD $g$ & Min $LDL^T$ Pivot & Min DD Margin ($K = 1$) \\
+Blocks & Order & Values of $g$ & Lean checks\\
 \midrule
-$S_{3,0}$ ($u^0$) & $3 \times 3$   & $960$  & $1.5471 \times 10^{10}$ & $6{,}852{,}875{,}216$ \\
-$S_{3,1}$ ($u^1$) & $3 \times 3$   & $108$  & $3.5416 \times 10^{9}$  & $14{,}732{,}385{,}574$ \\
-$S_{3,2}$ ($u^2$) & $3 \times 3$   & $486$  & $2.3231 \times 10^{8}$  & $240{,}023{,}941$ \\
-$S_{3,3}$ ($u^3$) & $3 \times 3$   & $8748$ & $2.1602 \times 10^{6}$  & $165{,}546$ \\
-$M_{6,0}$ ($u^0$) & $12 \times 12$ & $72$   & $2.6505 \times 10^{8}$  & $34{,}075{,}648$ \\
-$M_{6,1}$ ($u^1$) & $12 \times 12$ & $12$   & $3.8673 \times 10^{7}$  & $24{,}681{,}377$ \\
-$M_{6,2}$ ($u^2$) & $12 \times 12$ & $36$   & $2.4752 \times 10^{5}$  & $3{,}571$ \\
-$M_2$ (const.)    & $4 \times 4$   & $12$   & ---                     & $644{,}755$ \\
+$S_0,\ldots,S_3$ &3&$960,108,486,8748$&\code{chk\_S3\_0} through \code{chk\_S3\_3}\\
+$M_0,\ldots,M_2$ &12&$72,12,36$&\code{chk\_M6\_0} through \code{chk\_M6\_2}\\
+$B$ &4&$12$&\code{chk\_M2}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Honest Boundary of Theorem~\ref{thm:e35}]
-Theorem~\ref{thm:e35} establishes that Link~1's concrete moment witness \code{muCap3OrbitSF} is \code{ShearFourierFeasible} at every dimension $n \ge 4$. Establishing a general implication $\mathrm{FeasibleL3PlusF3}(n, D, \mu) \implies \mathrm{ShearFourierFeasible}(n, D, \bar{\mu})$ for arbitrary (non-symmetric) Degree-6 moment matrices remains a separate formalization obligation.
-\end{remark}
-\FloatBarrier
+\section{Verification in Lean 4}
+The project uses Lean~4.35.0 without Mathlib. The predicate
+\code{verifyScaledCholeskyDD} encodes the finite tests of
+Lemma~\ref{lem:scale}. The proof of
+\code{quadFn\_nonneg\_of\_scaled\_cert} converts a successful
+Boolean check into an inequality for arbitrary integer vectors.
+The eight proofs use the kernel's decision procedure.
+The theorem implementing Theorem~\ref{thm:e35} is
+\code{link1\_muCap3\_shearFourier\_feasible\_all\_n\_ge\_4}.
 
-\section{Forensic Audits of External and Internal Frontiers}
+From the \code{E35AllNClosure} directory, run
+\begin{verbatim}
+lake build E35AllNClosure PalomarSolution VerifyAxioms
+python -B scripts/check_axioms.py
+python -B scripts/tamper_test.py
+\end{verbatim}
+The audit checks the main theorem, both shift identities and the
+solution target. Each reports \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. The challenge file contains an intentional
+placeholder. The audit imports the solution. The negative tests prove
+three negations before requiring Lean to reject the corresponding
+false propositions by decision. An import failure invalidates the test.
 
-\subsection{Forensic Audit of \texttt{c0ldzy17-roth-subquarter} and the $s = 1/4$ Quarter-Power Wall}
-We audited the local snapshot of \code{c0ldzy17-roth-subquarter} (commit \code{cc026e0}, 221 Lean modules under \code{R3/} plus \code{R3.lean} and verifier metadata):
-\begin{itemize}
-  \item \textbf{Cryptographic Source Integrity:} Recomputing \code{proof\_inputs\_sha256} under POSIX \code{Path.parts} ordering across all 226 hashed inputs reproduces \code{VERIFICATION.json}'s recorded digest bit-for-bit:
-  \[
-    \texttt{\footnotesize b995c774e93a7810a64ee0b0bcc2ee7c108e0ec034bd6485fd88eb0d8b30bc89}.
-  \]
-  Static scanning across all 221 \code{R3/} source files detects zero forbidden tokens (\code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, \code{unsafe}, \code{partial}, \code{@[extern}, \code{implemented\_by}). Local \code{.olean} files are absent (\code{R3.olean = False}); the recorded replay ran on macOS arm64 Lean~4.34.1 (3,139 declarations).
-  \item \textbf{Cross-Platform Verifier Bug} (\code{verify.py}, line~47): Because \code{verify.py} sorts raw \code{pathlib.Path} objects (\code{sorted(inputs)}), Windows' case-insensitive \code{WindowsPath} comparator yields a different digest (\code{e53d312889050da7...}) on identical LF bytes. Sorting explicitly by \code{p.relative\_to(ROOT).parts} eliminates this OS-dependent discrepancy.
-  \item \textbf{Three-Part Anatomy of the $s = 1/4$ Wall:} Inspecting \code{R3/Statements.lean} confirms \code{R3.CheckedQuarter.\allowbreak all\_subquarter} proves \code{AllSubquarterBounds} ($\forall s < 1/4$), \emph{not} \code{ConstantQuarterBound} ($s = 1/4$) and \emph{not} \code{ManuscriptBound} ($(\log n)^{1/4}\exp(-C(\log\log n)^{2/3})$). The obstruction is localized in three modules:
-  \begin{enumerate}
-    \item \code{QuarterCap.lean} (lines~8--9): finite restart loop of length $M = \lceil 1/\delta \rceil = \lceil 20/\varepsilon \rceil$, decaying the log-peak cap by $L^{-\delta}$ per restart;
-    \item \code{QuarterAllowance.lean} (lines~10--49): geometric Bohr rank allowance $128\,L^2\cdot(C(c, a_0, M)\,L^{\mathrm{slope}(c)})^i$, whose constant $C(c, M)$ grows super-exponentially in $M = 20/\varepsilon$;
-    \item \code{PaidEpochRich.lean} (lines~24--48) and \code{QuarterInterval.lean} (lines~44--59): integrating the per-unit density-gain fee $C_\varepsilon L^{2+\varepsilon} h$ yields total rank $R \le C'_\varepsilon L^{3+\varepsilon}$ and $\log N \le C_\eta L^{4+\eta}$, blocking $s = 1/4$ until both the per-restart $L^\theta$ slope loss and $C(c, M)$ blowup are eliminated uniformly.
-  \end{enumerate}
-\end{itemize}
+\section{Scope and separate comparisons}
+The conclusion concerns nonnegativity on integer vectors. It does
+not assert strict positive definiteness or prove an upper bound,
+optimality, or a general equivalence of relaxations. An upper estimate
+in another development requires a separate theorem and a comparison
+of its definitions with those used here.
 
-\subsection{Lasserre Fourier Bridge, Conditional Cap-Set Closure, and Tier-0 Ledger Audit}
-\begin{itemize}
-  \item \textbf{Unconditional Cap-Set Separation:} Pairing our Pillar~1 theorem \code{Ellenberg\-Gijswijt.\allowbreak capset\_f3\_exponential\_bound} ($|A| \le 3\cdot 2.755105^n$) removes both unformalized conditions in \code{Lasserre3\-CapSet\-Linear\-Barrier.lean} (lines~23--32), proving exponential separation against $L_3^+ \ge 3^n/6$ for all $n \ge 34$ and $L_2^{\mathrm{loc}+} \ge 3^{n-1}$ for all $n \ge 26$.
-  \item \textbf{\code{lab/lasserre\_fourier} Replay:} Running \code{python -B replay.py} exited~0 with exact transcript parity against \code{check\_fourier.txt} and verified the pinned SHA-256 of \code{Lasserre\-Universal\-Barrier.lean} (\code{cc5d3da0...}). The five Lean modules prove conditional expansion; the uniform-in-$N$ random trigonometric bridge remains honestly documented as paper-only.
-  \item \textbf{Tier-0 Ledger Conflict:} \code{FRONTIER.md:L1} records the December~15, 2026 HTTP~410 retraction of K{\i}ral's Zenodo draft (\code{10.5281/zenodo.24643030}), whereas \code{FINDINGS.tsv:L50} (row \code{B27}) still lists \code{open | unverified} and should be updated to retracted status in the next Atlas hygiene sync.
-\end{itemize}
+For context, Ellenberg and Gijswijt~\cite{EG2017} established exponential
+upper bounds for cap sets. The earlier audit also considered the
+specific input $|A|\le3(2755105/10^6)^n$. Given that input, comparison
+with $3^n/6$ reduces to $18\cdot2755105^n<3000000^n$. The inequality
+first holds at $n=34$. For $3^{n-1}$ the factor is $9$ and the
+first index is $26$. In each case one checks the indicated power and
+its predecessor by integer multiplication. The ratio
+$2755105/3000000<1$ proves persistence. These comparisons depend on
+the external cap-set estimate and the respective relaxation bounds.
+They are separate from Theorem~\ref{thm:e35}.
 
-\section{Verification Architecture and Epistemic Boundaries}
+\section*{Revision and attribution}
+This unrefereed revision corrects the scope of the December 15
+manuscript. The two original distribution files remain in
+\code{dist/}. The dated source audits are recorded separately in
+\code{FORENSIC\_AUDIT\_REPORT.md} and \code{audit\_results.json}.
+They provide no proof of the unrestricted Erd\H{o}s problem \#142.
+The original project used AI assistance in coding and drafting.
+This revision also used AI assistance to check statements against the
+Lean source and edit the exposition.
 
-\code{E35AllNClosure} compiles with zero errors and zero warnings in zero-Mathlib Lean~4.35.0; all three exported theorems in \code{VerifyAxioms.lean} depend strictly on \code{[propext, Classical.choice, Quot.sound]}, pass 3/3 negative kernel tamper tests (\code{scripts/tamper\_test.py}), and pass independent six-kernel verification: \code{lean} 4.35.0, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified} (58,216 declarations), \code{con-ron --verified} (58,216 declarations), and \code{nanoda\_bin} (59,649 declarations, 0 typechecker errors). Erd\H{o}s Problem~\#142 itself remains open.
-
-\section*{AI-Assistance and Provenance Disclosure}
-This manuscript, the \code{E35AllNClosure} Lean~4.35.0 formalization, and the forensic audit scripts were created by Alexander Stephen Donahue with autonomous AI coding and drafting assistance (Antigravity / Gemini). All formal proofs are mechanically verified by six independent Lean typecheckers and all audit metrics are backed by reproducible script execution (\code{audit\_results.json}). No peer review has occurred and no external DOI is claimed.
-
-\FloatBarrier
 \bibliographystyle{amsplain}
 \bibliography{refs}
-
 \end{document}

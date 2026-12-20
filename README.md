@@ -11,13 +11,18 @@
   - OpenAIRE Research Graph: `od______2659::53cf5c2045174fa33edcf1e3cde0d03d`
 - **Epistemic Status:** Unrefereed preprint, forensic audit report, and machine-checked Lean 4 formalization (no peer-reviewed journal DOI). **Erdős Problem #142 remains open.**
 
-## Headline Deliverables
+## Corrected edition
+
+[Corrected paper](paper/build/main.pdf) · [LaTeX source](paper/main.tex) · [Statement audit](STATEMENT_FIDELITY.md) · [Proof](E35AllNClosure/E35AllNClosure/AllNClosure.lean)
+
+The 20 December revision supersedes the 15 December manuscript on the scope of E35. The PDF and source package in [dist](dist/) are historical artifacts. Their original checksums are preserved. The archival identifiers above describe previous releases. They do not identify the revised paper.
+
+## Results and historical observations
 
 1. **All-Dimension Machine-Checked Closure of Erratum E35 (`E35AllNClosure`):**
    For every $n\ge4$, Lean proves that the explicit orbit witness satisfies the integer predicate `ShearFourierFeasible` and the normalization $6y_1=D$. The proof uses the shift $u=3^{n-2}-9\ge0$ to prove **positive semidefiniteness** for three quadratic forms on integer vectors. See the [statement and scope](STATEMENT_FIDELITY.md). Strict positive definiteness and the separate upper estimate are outside the theorem.
-2. **Unconditional Closure of Conditional Cap-Set Gap (`Lasserre3CapSetLinearBarrier.lean:L23-32`):** Pairing Pillar 1's zero-Mathlib `capset_f3_exponential_bound` (`[propext, Classical.choice, Quot.sound]`) establishes unconditional exponential separation for all $n \ge 34$ ($L_3^+ \ge 3^n/6$) and all $n \ge 26$ ($L_2^{\mathrm{loc}+} \ge 3^{n-1}$).
-3. **Forensic Audit of `c0ldzy17-roth-subquarter` (`FORENSIC_AUDIT_REPORT.md`):** Exact cryptographic verification of `proof_inputs_sha256` (`b995c774...`, 221 Lean modules, 0 forbidden tokens), discovery of a cross-platform `WindowsPath` sort bug in `verify.py:L47`, and 3-part structural localization of the $s = 1/4$ wall (`QuarterCap`, `QuarterAllowance`, `PaidEpochRich`/`QuarterInterval`).
-4. **Lasserre Fourier Bridge & Tier-0 Hygiene Ledger (`audit_results.json`):** Replayed `lab/lasserre_fourier/replay.py` (exact transcript & SHA-256 match) and logged Kıral HTTP 410 ledger conflict (`FINDINGS.tsv:L50` vs `FRONTIER.md:L1`).
+2. **Separate arithmetic comparison.** Given the external cap-set bound $3(2.755105)^n$, it falls below $3^n/6$ from dimension 34 and below $3^{n-1}$ from dimension 26. This comparison assumes the relevant external bounds. The current proof concerns the specific orbit witness.
+3. **Historical observations.** The [forensic report](FORENSIC_AUDIT_REPORT.md) records the earlier source-hash and Fourier checks. The [stored ledger](audit_results.json) already labels B27 as refuted and retracted.
 
 ## Exact `#print axioms` Audit (`E35AllNClosure/VerifyAxioms.lean`) vs. Comparator Allowlist
 
@@ -41,8 +46,7 @@
   - `nanoda_bin`: PASS (`59,649` declarations, `0` typechecker errors)
 - *Negative tamper controls:* `E35AllNClosure/scripts/tamper_test.py` PASS (three false propositions rejected by the decision tactic).
 
-**Palomar sandboxed verification (separate Linux `bwrap` run via `PalomarRegistry/PalomarSubmission`):**
-- Replays `lake comparator` on `project_path: E35AllNClosure` against zero-import `PalomarChallenge.lean` and records independent acceptance by Lean's kernel, `con-ron --verified`, and `nanoda_bin`.
+**Comparator scope.** The challenge and solution are supplied for external comparison. The local commands below do not invoke the Palomar service or establish certificate issuance.
 
 ## Independent verification
 
@@ -58,3 +62,12 @@ python -B scripts/tamper_test.py
 The first script requires all four named declarations with exactly the documented axiom dependencies. The second proves three negations and checks the corresponding failure diagnostics. Missing imports or a failed invocation invalidate the run.
 
 The historical checker totals and forensic observations above concern the original research environment. The optional `verify_six_kernels.py` requires separate checker installations. The historical `scripts/audit_frontier.py` uses additional sibling projects and rewrites the recorded JSON, so run it only on a scratch copy with the original inputs. The two distribution checksums cover the PDF and source archive. They do not authenticate later changes on the main branch.
+
+## Paper replay
+
+Run the following from the repository root with Tectonic and Python 3.12 on PATH. The first command checks the congruence and diagonal dominance of all eight stored integer certificates. The Lean proof separately identifies their matrices with the coefficient arrays.
+
+```sh
+python -B scripts/check_blocks.py
+tectonic --outdir paper/build paper/main.tex
+```
